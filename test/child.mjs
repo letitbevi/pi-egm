@@ -1,13 +1,51 @@
 // Deterministic Pi JSON process fixture; makes no model requests.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { DefaultResourceLoader, SettingsManager } from '@earendil-works/pi-coding-agent';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 process.stdin.setEncoding('utf8');
 let task = '';
 for await (const chunk of process.stdin) task += chunk;
 const message = (content, stopReason = 'stop', errorMessage) => {
   console.log(JSON.stringify({type:'message_end',message:{role:'assistant',content,stopReason,errorMessage}}));
 };
-if (task.startsWith('isolation:')) {
+if (task.startsWith('stream-')) {
+  console.log(JSON.stringify({type:'message_start',message:{role:'assistant'}}));
+  console.log(JSON.stringify({type:'message_update',assistantMessageEvent:{type:'text_delta',delta:'Partial evidence before interruption.'}}));
+  if (task.startsWith('stream-hold:')) {
+    writeFileSync(task.slice(12), String(process.pid));
+    setInterval(() => {}, 1000);
+  } else if (task.startsWith('stream-scratch:')) {
+    mkdirSync(`${process.env.PI_EGM_SCRATCH}/snapshot`);
+    writeFileSync(`${process.env.PI_EGM_SCRATCH}/snapshot/private.txt`,'private snapshot');
+    writeFileSync(task.slice(15),process.env.PI_EGM_SCRATCH);
+    setInterval(() => {}, 1000);
+  } else if (task === 'stream-timeout') {
+    setInterval(() => {}, 1000);
+  } else if (task === 'stream-line') {
+    process.stdout.write('x'.repeat(128000));
+    setInterval(() => {}, 1000);
+  } else if (task === 'stream-stdout') {
+    process.stdout.write('\n'.repeat(128000));
+  } else if (task === 'stream-stderr') {
+    setTimeout(() => process.stderr.write('x'.repeat(128000)), 30);
+  } else if (task === 'stream-report') {
+    console.log(JSON.stringify({type:'message_update',assistantMessageEvent:{type:'text_delta',delta:'x'.repeat(2048)}}));
+  } else if (task === 'stream-unicode') {
+    console.log(JSON.stringify({type:'message_update',assistantMessageEvent:{type:'text_delta',delta:'\u{1f600}'.repeat(64)}}));
+  } else if (task === 'stream-error') {
+    message([], 'error', 'provider failed after streaming');
+  } else if (task === 'stream-empty-error') {
+    message([{type:'text',text:''}], 'error', 'provider failed after streaming');
+  } else if (task === 'stream-next-turn') {
+    console.log(JSON.stringify({type:'message_start',message:{role:'assistant'}}));
+    setInterval(() => {}, 1000);
+  }
+} else if (task.startsWith('orphan:')) {
+  const descendant=spawn(process.execPath,[fileURLToPath(new URL('./descendant.mjs',import.meta.url))],{stdio:'inherit'});
+  writeFileSync(task.slice(7),String(descendant.pid));
+  process.exit(0);
+} else if (task.startsWith('isolation:')) {
   const arg = name => process.argv[process.argv.indexOf(name)+1];
   const loader = new DefaultResourceLoader({
     cwd:process.cwd(), agentDir:task.slice(10),

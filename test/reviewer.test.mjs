@@ -25,7 +25,9 @@ test('fresh process omits parent state and discovered resources and preserves al
   assert.notEqual(invocation.pid, process.pid);
   for (const flag of ['--no-session','--no-extensions','--no-mcp','--no-skills','--no-prompt-templates','--no-themes','--no-context-files']) assert.ok(invocation.args.includes(flag));
   for (const flag of ['--resume','--continue','--session','--fork']) assert.ok(!invocation.args.includes(flag));
-  assert.equal(invocation.args[invocation.args.indexOf('--tools')+1], 'read,grep,find,ls');
+  assert.equal(invocation.args[invocation.args.indexOf('--tools')+1], 'egm_read,egm_grep,egm_find,egm_ls');
+  assert.ok(invocation.args.includes('--no-tools'));
+  assert.match(invocation.args[invocation.args.indexOf('-e')+1], /child-tools.ts$/);
   assert.equal(invocation.args[invocation.args.indexOf('--model')+1], 'test/model');
   assert.equal(invocation.args[invocation.args.indexOf('--thinking')+1], 'low');
   assert.ok(invocation.args.includes('--system-prompt'));
