@@ -1,6 +1,6 @@
 # pi-egm
 
-Local, unpublished Pi package for Elephant-Goldfish Model design skills and
+Pi package for Elephant-Goldfish Model design skills and
 fresh, read-only reviewer processes. Registers `egm_review`, never `subagent`.
 An existing subagent extension can remain installed.
 
@@ -8,7 +8,17 @@ An existing subagent extension can remain installed.
 
 Requires Pi 1.5.2 or newer and Node.js 22.19.0 or newer.
 
-### From this repository
+### From GitHub
+
+```sh
+pi install git:github.com/letitbevi/pi-egm
+```
+
+Run `/reload` or start a new Pi session after installation. Install only one
+copy of pi-egm; remove any existing local pi-egm registration before switching
+to the GitHub source. Existing checkout users can keep using their local copy.
+
+### From a local checkout
 
 From the repository root, install the local directory:
 
@@ -49,7 +59,10 @@ Run `/reload` or start a new Pi session, then:
 All eight upstream EGM skills and their referenced runtime resources are bundled.
 No network download, install script, global agent files, or Pi source checkout
 is needed. Host-provided peers are resolved by Pi's extension loader.
-The package is marked private to prevent accidental npm publication.
+The GitHub source is public. The package is not yet published to npm;
+`private: true` prevents accidental npm publication. Listing in the
+[Pi package catalog](https://pi.dev/packages) requires an npm release with the
+existing `pi-package` keyword.
 
 If the upstream EGM package is already installed, disable its skills in `pi config`
 to avoid duplicate skill names. If migrating from the earlier manual integration,
@@ -100,7 +113,8 @@ The unchanged EGM runtime bundle is pinned to commit
 https://github.com/google/elephant-goldfish-model (Apache-2.0).
 It is not an official Google or Pi integration. See THIRD_PARTY_NOTICES.md.
 Update the bundle deliberately and rerun installation and live review checks;
-`pi update` does not modify a local directory package.
+`pi update` does not modify a local directory package. To update a GitHub
+installation, run `pi update git:github.com/letitbevi/pi-egm`.
 
 ## Development
 
@@ -125,3 +139,5 @@ To remove a checkout installation, run `pi remove "$PWD"` from its repository
 root, then `/reload`. For the archive installation above, use
 `pi remove ~/.pi/agent/local/pi-egm`. This does not require changing or removing
 another subagent tool.
+
+To remove a GitHub installation: `pi remove git:github.com/letitbevi/pi-egm`.
