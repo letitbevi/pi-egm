@@ -8,6 +8,17 @@ An existing subagent extension can remain installed.
 
 Requires Pi 1.5.2 or newer and Node.js 22.19.0 or newer.
 
+### From npm (after the first release)
+
+Version 0.1.0 is prepared for release but is not yet published. Once published:
+
+```sh
+pi install npm:pi-egm@0.1.0
+```
+
+Use only one installation source. Remove the previous local or GitHub package
+registration before switching to npm, then run `/reload`.
+
 ### From GitHub
 
 ```sh
@@ -59,10 +70,10 @@ Run `/reload` or start a new Pi session, then:
 All eight upstream EGM skills and their referenced runtime resources are bundled.
 No network download, install script, global agent files, or Pi source checkout
 is needed. Host-provided peers are resolved by Pi's extension loader.
-The GitHub source is public. The package is not yet published to npm;
-`private: true` prevents accidental npm publication. Listing in the
-[Pi package catalog](https://pi.dev/packages) requires an npm release with the
-existing `pi-package` keyword.
+The GitHub source is public. The package is prepared but not yet published to npm.
+Its manifest includes the `pi-package` keyword for discovery in the
+[Pi package catalog](https://pi.dev/packages) after publication. Catalog discovery
+may lag the npm release; preparation alone does not create a listing.
 
 If the upstream EGM package is already installed, disable its skills in `pi config`
 to avoid duplicate skill names. If migrating from the earlier manual integration,
