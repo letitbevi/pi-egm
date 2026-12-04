@@ -14,6 +14,25 @@ pi install npm:pi-egm
 In Pi, run `/reload` or start a new session. Keep only one pi-egm installation;
 see [alternative installs and migration](https://github.com/letitbevi/pi-egm/blob/main/docs/installation.md).
 
+## Choose a skill
+
+Run these commands in Pi. Each skill can be used independently.
+Based on the upstream [skill guide](https://github.com/google/elephant-goldfish-model#choose-a-skill).
+
+| Command | Use it to | Example |
+| --- | --- | --- |
+| `/skill:egm-brainstorm` | Explore requirements and trade-offs; produce a concept brief. | `/skill:egm-brainstorm Add webhook delivery` |
+| `/skill:egm-draft` | Turn a brief or notes into a design document. | `/skill:egm-draft concepts_brief.md` |
+| `/skill:egm-review` | Run a full five-stage design review. | `/skill:egm-review docs/design.md` |
+| `/skill:egm-resolve` | Assess findings and agree on changes. | `/skill:egm-resolve Address critic_report.md for docs/design.md` |
+| `/skill:egm-lite` | Handle small features, fixes, refactors, or spec revisions. | `/skill:egm-lite Fix duplicate webhook delivery` |
+| `/skill:egm-review-loop` | Run a focused review with selected reviewers and standards. | `/skill:egm-review-loop Review docs/design.md for clarity` |
+| `/skill:egm-bootstrap` | Create or refresh directory README files for existing code. | `/skill:egm-bootstrap src/` |
+| `/skill:egm-drift-report` | Compare documentation with the implementation. | `/skill:egm-drift-report docs/designs/` |
+
+Replace example paths with your own. These are interactive starting requests;
+skills ask for missing inputs, such as review scope, reviewers, or standards.
+
 ## First review
 
 Start Pi in your project directory with a configured model, then run:

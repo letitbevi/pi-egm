@@ -40,7 +40,7 @@ install that directory:
 
 ```sh
 mkdir -p ~/.pi/agent/local/pi-egm
-tar -xzf pi-egm-0.1.1.tgz -C ~/.pi/agent/local/pi-egm --strip-components=1
+tar -xzf pi-egm-0.1.2.tgz -C ~/.pi/agent/local/pi-egm --strip-components=1
 pi install ~/.pi/agent/local/pi-egm
 ```
 
