@@ -1,6 +1,6 @@
 {
   "name": "pi-egm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Elephant-Goldfish Model skills and isolated read-only reviewers for Pi",
   "type": "module",
   "license": "MIT",
@@ -11,6 +11,7 @@
     "src",
     "vendor",
     "README.md",
+    "docs",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "test",
