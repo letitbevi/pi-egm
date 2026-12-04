@@ -1,0 +1,31 @@
+{
+  "name": "pi-egm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Elephant-Goldfish Model skills and isolated read-only reviewers for Pi",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "files": ["src", "vendor", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "test", "tsconfig.json", "npm-shrinkwrap.json"],
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./vendor/egm/skills"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-ai": "1.8.0",
+    "typebox": "1.3.27",
+    "typescript": "7.0.2",
+    "@types/node": "22.19.19"
+  },
+  "engines": {"node": ">=22.19.0"},
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test:unit": "node --test test/*.test.mjs"
+  }
+}
